@@ -121,14 +121,18 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section section-about" id="about">
+        <section
+          className="section section-about"
+          id="about"
+          aria-labelledby="about-heading"
+        >
           <div className="page-container about-panel">
             <div className="about-mark" aria-hidden="true">
               B.
             </div>
             <div className="about-copy">
               <p className="eyebrow">More than a marketplace</p>
-              <h2>Every find has a story.</h2>
+              <h2 id="about-heading">Every find has a story.</h2>
               <p>
                 Bechedaw brings great things and the people behind them a
                 little closer. We’re just getting started.
