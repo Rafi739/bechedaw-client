@@ -672,12 +672,13 @@ a:focus-visible {
 
 .product-title-row h3 {
   overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
   margin: 0;
   color: #29342d;
   font-size: 14px;
   font-weight: 650;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .product-price {
@@ -815,6 +816,7 @@ a:focus-visible {
     flex-direction: column;
     gap: 5px;
   }
+
 }
 
 @media (max-width: 680px) {
