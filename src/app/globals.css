@@ -853,8 +853,13 @@ a:focus-visible {
   }
 
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
+  }
+
+  .hero-copy,
+  .hero-visual {
+    min-width: 0;
   }
 
   .hero-copy {
@@ -890,11 +895,11 @@ a:focus-visible {
 
   .hero-sun {
     right: 6%;
-    width: 290px;
+    width: min(290px, 100%);
   }
 
   .hero-art {
-    width: 290px;
+    width: min(290px, 100%);
     height: 315px;
   }
 
