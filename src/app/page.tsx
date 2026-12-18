@@ -1,4 +1,3 @@
-import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { CategoryCard } from "@/components/marketplace/category-card";
 import { ProductCard } from "@/components/marketplace/product-card";
@@ -96,7 +95,7 @@ export default function Home() {
             </div>
             <div className="category-grid">
               {categories.map((category) => (
-                <CategoryCard key={category.name} category={category} />
+                <CategoryCard key={category.id} category={category} />
               ))}
             </div>
           </div>
@@ -115,7 +114,7 @@ export default function Home() {
             </div>
             <div className="product-grid">
               {featuredProducts.map((product) => (
-                <ProductCard key={product.name} product={product} />
+                <ProductCard key={product.id} product={product} />
               ))}
             </div>
           </div>
@@ -144,7 +143,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <SiteFooter />
     </>
   );
 }
