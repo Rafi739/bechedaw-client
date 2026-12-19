@@ -14,6 +14,10 @@ export function SiteHeader() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
 
+  const userRole = (
+    session?.user as { role?: string } | undefined
+  )?.role;
+
   async function handleLogout() {
     await authClient.signOut();
     router.refresh();
@@ -41,9 +45,19 @@ export function SiteHeader() {
             {!isPending && (
               session?.user ? (
                 <>
+                  {userRole === "buyer" && (
+                    <Link
+                      className="button button-outline"
+                      href="/seller-application"
+                    >
+                      Become a Seller
+                    </Link>
+                  )}
+
                   <span className="header-user-name">
                     Hi, {session.user.name}
                   </span>
+
                   <button
                     className="button button-outline"
                     type="button"
