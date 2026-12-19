@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -45,6 +45,15 @@ export function SiteHeader() {
             {!isPending && (
               session?.user ? (
                 <>
+                  {userRole === "buyer" && (
+                    <Link
+                      className="button button-outline"
+                      href="/orders"
+                    >
+                      My Orders
+                    </Link>
+                  )}
+
                   {userRole === "buyer" && (
                     <Link
                       className="button button-outline"
