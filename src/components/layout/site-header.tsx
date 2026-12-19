@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -63,6 +63,15 @@ export function SiteHeader() {
                     </Link>
                   )}
 
+                  {userRole === "seller" && (
+                    <Link
+                      className="button button-outline"
+                      href="/seller-dashboard"
+                    >
+                      Dashboard
+                    </Link>
+                  )}
+
                   <span className="header-user-name">
                     Hi, {session.user.name}
                   </span>
@@ -88,7 +97,7 @@ export function SiteHeader() {
             )}
 
             <a className="button button-header header-explore" href="#featured">
-              Start exploring <span aria-hidden="true">↗</span>
+              Start exploring <span aria-hidden="true">â†—</span>
             </a>
           </div>
         </div>
@@ -104,3 +113,4 @@ export function SiteHeader() {
     </header>
   );
 }
+
