@@ -1571,3 +1571,127 @@ a:focus-visible {
     border-radius: 16px;
   }
 }
+
+/* Listing details page */
+.listing-details-page {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 32px 0 72px;
+}
+
+.listing-back-link,
+.listing-details-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--primary, #2563eb);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.listing-back-link {
+  margin-bottom: 24px;
+}
+
+.listing-details-link {
+  margin-top: 16px;
+}
+
+.listing-back-link:hover,
+.listing-details-link:hover {
+  text-decoration: underline;
+}
+
+.listing-details-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.listing-details-gallery {
+  display: grid;
+  gap: 14px;
+}
+
+.listing-details-image {
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--muted, #f3f4f6);
+}
+
+.listing-details-image .product-art {
+  min-height: 280px;
+}
+
+.listing-details-no-image {
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--muted, #f3f4f6);
+}
+
+.listing-details-information h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.15;
+}
+
+.listing-details-price {
+  margin: 0 0 24px;
+  font-size: 1.7rem;
+  font-weight: 750;
+}
+
+.listing-details-facts {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 14px;
+}
+
+.listing-details-facts p {
+  margin: 0;
+}
+
+.listing-details-description {
+  margin-top: 26px;
+}
+
+.listing-details-description h2 {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.listing-details-description p {
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.listing-details-unavailable {
+  margin-top: 20px;
+  color: #b45309;
+  font-weight: 600;
+}
+
+.listing-details-message {
+  padding: 56px 20px;
+  text-align: center;
+}
+
+.listing-details-message p {
+  margin: 12px 0 20px;
+}
+
+@media (max-width: 760px) {
+  .listing-details-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .listing-details-image .product-art {
+    min-height: 220px;
+  }
+}

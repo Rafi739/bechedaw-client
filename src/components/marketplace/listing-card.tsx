@@ -1,3 +1,4 @@
+﻿import Link from "next/link";
 import type {
   ApiListing,
   ListingCondition,
@@ -44,7 +45,7 @@ export function ListingCard({ listing, categoryName }: ListingCardProps) {
         </div>
         <p className="listing-meta">
           <span>{conditionLabels[listing.condition]}</span>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true">|</span>
           <span>{listing.location}</span>
         </p>
         {listing.averageRating !== undefined && (
@@ -56,10 +57,17 @@ export function ListingCard({ listing, categoryName }: ListingCardProps) {
                 : ` from ${listing.reviewCount} reviews`
             }`}
           >
-            <span aria-hidden="true">★</span> {listing.averageRating.toFixed(1)}
+            <span aria-hidden="true">Rating:</span>{" "}
+            {listing.averageRating.toFixed(1)}
             {listing.reviewCount === undefined ? "" : ` (${listing.reviewCount})`}
           </p>
         )}
+        <Link
+          className="listing-details-link"
+          href={`/listing/${listing._id}`}
+        >
+          View details
+        </Link>
       </div>
     </article>
   );
