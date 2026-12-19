@@ -1,7 +1,8 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ListingImage } from "@/components/marketplace/listing-image";
+import { BuyNowButton } from "@/components/checkout/buy-now-button";
 import { fetchListingById } from "@/lib/listing-detail-api";
 import type { ListingCondition } from "@/types/marketplace-api";
 
@@ -95,7 +96,9 @@ async function ListingDetailsContent({ params }: ListingPageProps) {
           <p>{listing.description || "No description provided."}</p>
         </div>
 
-        {listing.status !== "active" && (
+        {listing.status === "active" ? (
+          <BuyNowButton listingId={listing._id} />
+        ) : (
           <p className="listing-details-unavailable">
             This listing is not currently available for purchase.
           </p>
