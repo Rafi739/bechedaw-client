@@ -1,4 +1,4 @@
-# Bechedaw.com frontend
+﻿# Bechedaw.com - Frontend
 
 The Bechedaw frontend is a Next.js 16 App Router application built with
 TypeScript and Tailwind CSS for a Bangladesh-based second-hand marketplace.
@@ -7,7 +7,7 @@ backend on the server, with BDT pricing and URL-driven search, filters, sorting,
 and pagination. If the API is unavailable or returns an invalid response, the
 homepage clearly labels and displays the existing sample data instead.
 
-Authentication and listing detail pages are not implemented.
+Email/password authentication, session-aware navigation, logout, and seller applications are implemented. Listing detail pages are not implemented yet.
 
 ## Requirements
 
@@ -77,3 +77,42 @@ empty state, while API failures show a clearly identified sample-data fallback.
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Check TypeScript without emitting files |
 
+
+## Authentication and Seller Applications
+
+- Email and password registration
+- Email and password login
+- Session-aware navigation and logout
+- Seller application submission
+- Seller application status checking
+
+### Application Routes
+
+| Route | Description |
+|---|---|
+| `/` | Marketplace homepage |
+| `/login` | User login |
+| `/signup` | User registration |
+| `/seller-application` | Seller application |
+
+## Deployment
+
+- Frontend: https://bechedaw-client-six.vercel.app/
+- Backend: https://bechedaw-server.onrender.com
+- API health: https://bechedaw-server.onrender.com/api/health
+
+Configure this frontend environment variable:
+
+```env
+NEXT_PUBLIC_API_URL=https://bechedaw-server.onrender.com
+```
+
+The frontend is deployed on Vercel. Redeploy after changing environment variables.
+
+## Backend Repository
+
+https://github.com/Rafi739/bechedaw-server
+
+## Frontend Repository
+
+https://github.com/Rafi739/bechedaw-client
